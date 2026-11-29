@@ -193,7 +193,7 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
 
             {renderRowSheet && (
                 <Sheet  open={sheetOpen} onOpenChange={setSheetOpen}>
-                    <SheetContent side="right" className="inset-y-1.5! right-1.5! h-auto! rounded-lg border">
+                    <SheetContent side="right" className="inset-y-1.5! right-1.5! h-auto! rounded-lg border p-1">
                         {selectedRow && renderRowSheet(selectedRow)}
                     </SheetContent>
                 </Sheet>

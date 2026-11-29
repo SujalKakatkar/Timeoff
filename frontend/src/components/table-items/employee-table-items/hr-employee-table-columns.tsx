@@ -45,8 +45,8 @@ export const HrEmployeeColumns = columnHelper.columns([
     columnHelper.accessor("email", {
         header: "Email",
         cell: ({ row }) => (
-            <div className="w-32">
-                <h1 >
+            <div className="w-52">
+                <h1 className="text-wrap" >
                     {row.original.email}
                 </h1>
             </div>
@@ -105,7 +105,8 @@ export const HrEmployeeColumns = columnHelper.columns([
         header: "Manager",
         cell: ({ row }) => (
             <Badge variant="outline" className="px-1.5 text-muted-foreground">
-                {row.original.manager}
+                {/* think about this what to display */}
+                {row.original.manager?? "--"}
             </Badge>
         ),
     }),
