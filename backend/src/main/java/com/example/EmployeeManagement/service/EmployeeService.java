@@ -5,7 +5,6 @@ import com.example.EmployeeManagement.dto.leave.LeaveActivityPoint;
 import com.example.EmployeeManagement.dto.leave.LeaveActivityResponse;
 import com.example.EmployeeManagement.dto.leave.LeaveSpan;
 import com.example.EmployeeManagement.dto.employee.*;
-import com.example.EmployeeManagement.dto.user.UserDetailsResponse;
 import com.example.EmployeeManagement.entity.User;
 import com.example.EmployeeManagement.enums.LeaveStatus;
 import com.example.EmployeeManagement.enums.Role;
@@ -36,12 +35,14 @@ public class EmployeeService {
     private final Clock clock;
 
 
-    public UserDetailsResponse getUser(Integer userId) {
-        User user = userRepository.findById(userId).orElseThrow(
+    public EmployeeDetailedResponse getUser(Integer userId) {
+        User user = userRepository.findWithManagerAndDepartmentByUserIdAndEnabledTrue(userId).orElseThrow(
                 () -> new ResourceNotFoundException("user not found")
         );
+        boolean isActive = leaveRequestRepository.isOnLeave(user.getUserId(),LeaveStatus.APPROVED,LocalDate.now());
 
-        return MapToDto.mapToUserDetailResponse(user);
+
+        return MapToDto.mapToEmployeeDetailedResponse(user, isActive);
     }
 
     public boolean isManagerOfEmployee(Integer employeeId, Integer managerId){

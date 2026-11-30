@@ -13,6 +13,9 @@ public interface UserRepository extends JpaRepository<User, Integer> {
     @EntityGraph(attributePaths = "department")
     Optional<User> findByEmailAndEnabledTrue(String email);
     Optional<User> findByUserIdAndEnabledTrue(Integer userId);
+
+    @EntityGraph(attributePaths = {"manager", "department"})
+    Optional<User> findWithManagerAndDepartmentByUserIdAndEnabledTrue(Integer userId);
     boolean existsByUserIdAndManager_userIdAndEnabledTrue(Integer userId,Integer managerId);
     @EntityGraph(attributePaths = "department")
     List<User> findAllByRoleInAndEnabledTrue(List<Role> roles);

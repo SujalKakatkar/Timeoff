@@ -1,8 +1,8 @@
 package com.example.EmployeeManagement.controller;
 
 
+import com.example.EmployeeManagement.dto.employee.EmployeeDetailedResponse;
 import com.example.EmployeeManagement.dto.leave.LeaveActivityResponse;
-import com.example.EmployeeManagement.dto.user.UserDetailsResponse;
 import com.example.EmployeeManagement.service.EmployeeService;
 import com.example.EmployeeManagement.utils.Utilities;
 import jakarta.validation.constraints.Max;
@@ -68,7 +68,7 @@ public class EmployeeController {
     }
 
     @GetMapping
-    public ResponseEntity<UserDetailsResponse> getUser(@RequestParam Integer employeeId) {
+    public ResponseEntity<EmployeeDetailedResponse> getUser(@RequestParam Integer employeeId) {
         return ResponseEntity.status(HttpStatus.OK).body(employeeService.getUser(employeeId));
     }
 

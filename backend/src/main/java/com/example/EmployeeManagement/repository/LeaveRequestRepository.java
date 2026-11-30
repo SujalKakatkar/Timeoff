@@ -83,6 +83,15 @@ public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, Inte
                                         @Param("status") LeaveStatus status);
 
     @Query("""
+    SELECT COUNT(l) > 0 FROM LeaveRequest l
+    WHERE l.employee.userId = :userId
+      AND l.status = :status
+      AND l.startDate <= :date
+      AND l.endDate >= :date
+""")
+    boolean isOnLeave(Integer userId, LeaveStatus status, LocalDate date);
+
+    @Query("""
             select new com.example.EmployeeManagement.dto.leave.LeaveStatsResponse(
                         0L,0L,
                         count(l),
