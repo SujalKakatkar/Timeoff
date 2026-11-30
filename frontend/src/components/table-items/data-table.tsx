@@ -42,7 +42,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/components/ui/tabs"
-import { Columns3Icon, ChevronDownIcon, PlusIcon } from "lucide-react"
+import { Columns3Icon, ChevronDownIcon } from "lucide-react"
 import { features } from "./table-features"
 import type { TableTabs } from "@/types/staticTypes"
 import DataTableGrid from "./data-table-grid"
@@ -166,7 +166,7 @@ export function DataTable<TData extends RowData & { userId: number }>({
           </TabsList>
         )}
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 mr-4">
           <DropdownMenu>
             <DropdownMenuTrigger
               render={<Button variant="outline" size="sm" />}
@@ -199,11 +199,6 @@ export function DataTable<TData extends RowData & { userId: number }>({
                 })}
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button variant="outline" size="sm">
-            <PlusIcon
-            />
-            <span className="hidden lg:inline">Add Section</span>
-          </Button>
         </div>
       </div>
       {tableTabs.length > 0 ? (

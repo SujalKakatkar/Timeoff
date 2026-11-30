@@ -1,12 +1,12 @@
 import { api, getErrorMessage } from "@/api/axios";
 import type { EmployeeTableRow } from "@/components/table-items/employee-table-items/employee-overview-table-schema";
 import type { AllStatsType } from "@/types/stats";
-import type { User, DepartmentRequest, ChartLeaveActivityResponse, LeaveActivityPoint, LeaveType, LeaveTypeRequest, HolidayRequest, Employee } from "@/types/types";
+import type { DepartmentRequest, ChartLeaveActivityResponse, LeaveActivityPoint, LeaveType, LeaveTypeRequest, HolidayRequest, Employee } from "@/types/types";
 import { create } from "zustand";
 
 
 interface HRState {
-    user: User | null,
+    employee: Employee | null,
     stats: AllStatsType | null,
     chartData: LeaveActivityPoint[],
     overviewTableData: EmployeeTableRow[],
@@ -27,7 +27,7 @@ interface HRState {
 }
 
 export const useHRStore = create<HRState>((set) => ({
-    user: null,
+    employee: null,
     stats: null,
     chartData: [],
     overviewTableData: [],
@@ -52,8 +52,8 @@ export const useHRStore = create<HRState>((set) => ({
 
     getEmployee: async (id) => {
         try {
-            const { data } = await api.get(`/employee`, { params: { userId: id } })
-            set({ user: data })
+            const { data } = await api.get(`/employee`, { params: { employeeId: id } })
+            set({ employee: data })
             return { error: null }
         } catch (error) {
             return { error: getErrorMessage(error) }
