@@ -2,16 +2,8 @@ import { createColumnHelper } from "@tanstack/react-table";
 import type z from "zod";
 import type { features } from "../table-features";
 import { DragHandle } from "../table-draggable";
-import { CircleCheckIcon, EllipsisVerticalIcon, LoaderIcon } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { CircleCheckIcon, LoaderIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge"
-import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuItem,
-    DropdownMenuSeparator,
-    DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
 import type { HrEmployeeTableSchema } from "./hr-employee-table-schema";
 
 
@@ -108,35 +100,6 @@ export const HrEmployeeColumns = columnHelper.columns([
                 {/* think about this what to display */}
                 {row.original.manager?? "--"}
             </Badge>
-        ),
-    }),
-
-
-    columnHelper.display({
-        id: "actions",
-        cell: () => (
-            <DropdownMenu>
-                <DropdownMenuTrigger
-                    render={
-                        <Button
-                            variant="ghost"
-                            className="flex size-8 text-muted-foreground data-open:bg-muted"
-                            size="icon"
-                            onClick={e => e.stopPropagation()}
-                        />
-                    }
-                >
-                    <EllipsisVerticalIcon
-                    />
-                    <span className="sr-only">Open menu</span>
-                </DropdownMenuTrigger>
-                <DropdownMenuContent align="end" className="w-32">
-                    <DropdownMenuItem>Edit</DropdownMenuItem>
-                    <DropdownMenuItem>Favorite</DropdownMenuItem>
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem variant="destructive">Delete</DropdownMenuItem>
-                </DropdownMenuContent>
-            </DropdownMenu>
         ),
     }),
 ]) 

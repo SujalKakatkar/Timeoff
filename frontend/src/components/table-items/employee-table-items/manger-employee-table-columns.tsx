@@ -2,13 +2,13 @@ import { createColumnHelper } from "@tanstack/react-table";
 import type z from "zod";
 import type { features } from "../table-features";
 import { CircleCheckIcon, LoaderIcon } from "lucide-react";
-import type { EmployeeTableSchema } from "./employee-overview-table-schema";
 import { Badge } from "@/components/ui/badge";
+import type { ManagerEmployeeTableSchema } from "./manager-employee-table-schema";
 
 
 export const columnHelper = createColumnHelper<
     typeof features,
-    z.infer<typeof EmployeeTableSchema>
+    z.infer<typeof ManagerEmployeeTableSchema>
 >()
 
 export const EmployeeColumns = columnHelper.columns([
@@ -24,12 +24,12 @@ export const EmployeeColumns = columnHelper.columns([
         },
         enableHiding: false,
     }),
-    columnHelper.accessor("email", {
+    columnHelper.accessor("userId", {
         header: "Email",
         cell: ({ row }) => (
             <div className="w-32">
                 <h1 >
-                    {row.original.email}
+                    {row.original.userId}
                 </h1>
             </div>
         ),
@@ -47,11 +47,11 @@ export const EmployeeColumns = columnHelper.columns([
             <h1>{row.original.phone}</h1>
         ),
     }),
-    columnHelper.accessor("isActive", {
+    columnHelper.accessor("active", {
         header: "Active",
         cell: ({ row }) => {
             return <Badge variant="outline" className="px-1.5 text-muted-foreground">
-                {row.original.isActive ? (
+                {row.original.active ? (
                     <>
                         <CircleCheckIcon className="fill-green-500 dark:fill-green-400" />
                         <span>Active</span>

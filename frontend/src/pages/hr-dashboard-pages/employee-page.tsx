@@ -28,7 +28,7 @@ function EmployeesPage() {
   React.useEffect(() => {
     getEmployees()
   }, [getEmployees])
-  
+
   return (
     <>
       {
@@ -37,6 +37,7 @@ function EmployeesPage() {
           columns={HrEmployeeColumns}
           tableTabs={HrEmployeeTabs}
           renderRowSheet={(emp) => <HrEmployeeSheet emp={emp} />}
+          getRowId={row => row.userId}
         />
       }
     </>

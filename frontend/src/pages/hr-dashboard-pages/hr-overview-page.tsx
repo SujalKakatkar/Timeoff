@@ -51,6 +51,7 @@ function HROverviewPage() {
                     data={overviewTableData}
                     columns={EmployeeColumns}
                     tableTabs={EmployeeTabs}
+                    getRowId={(row) => row.userId}
                 />
             }
         </>
