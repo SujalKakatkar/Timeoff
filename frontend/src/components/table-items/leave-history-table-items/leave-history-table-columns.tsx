@@ -1,18 +1,29 @@
 import { createColumnHelper } from "@tanstack/react-table";
-import type z from "zod";
 import type { features } from "../table-features";
-import type { LeaveHistorySchema } from "./leave-history-table-schema";
 import { Badge } from "@/components/ui/badge";
 import { CircleCheckIcon, CircleX, LoaderIcon } from "lucide-react";
+import type { LeaveHistory } from "@/types/leave";
 
+
+export type LeaveHistoryTableRow = Pick<LeaveHistory, "requestId" | "leaveType" | "startDate" | "endDate" | "numberOfDays" | "status" | "appliedAt">
 
 export const columnHelper = createColumnHelper<
     typeof features,
-    z.infer<typeof LeaveHistorySchema>
+    LeaveHistoryTableRow
 >()
 
 export const LeaveHistoryColumn = columnHelper.columns([
 
+    columnHelper.accessor("requestId", {
+        header: "Request ID",
+        cell: ({ row }) => (
+            <div className="w-32">
+                <h1 >
+                    {row.original.requestId}
+                </h1>
+            </div>
+        ),
+    }),
     columnHelper.accessor("leaveType", {
         header: "Type",
         cell: ({ row }) => (
@@ -38,11 +49,11 @@ export const LeaveHistoryColumn = columnHelper.columns([
             <p>{row.original.endDate.toString()}</p>
         ),
     }),
-    columnHelper.accessor("requestedDays", {
+    columnHelper.accessor("numberOfDays", {
         header: "Requested Days",
         cell: ({ row }) => (
 
-            <p>{row.original.requestedDays.toString()}</p>
+            <p>{row.original.numberOfDays.toString()}</p>
         ),
     }),
     columnHelper.accessor("status", {

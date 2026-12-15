@@ -1,6 +1,10 @@
+import { DataTable } from '@/components/table-items/data-table';
+import { LeaveHistoryColumn, type LeaveHistoryTableRow } from '@/components/table-items/leave-history-table-items/leave-history-table-columns';
+import { LeaveHistoryTableTabs } from '@/components/table-items/leave-history-table-items/leave-history-table-tabs';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { Separator } from '@/components/ui/separator';
 import { useHRStore } from '@/store/useHRStore'
+import { useLeaveStore } from '@/store/useLeaveStore';
 import { Mail, MapPin, Phone, UsersRound } from 'lucide-react';
 import { useEffect } from 'react'
 import { useParams } from 'react-router';
@@ -10,21 +14,27 @@ function EmployeesDetailPage() {
 
   const { id } = useParams();
   const getEmployee = useHRStore(s => s.getEmployee);
+  const getLeaveHistory = useLeaveStore(s => s.getLeaveHistory);
+  const LeaveHistory = useLeaveStore(s => s.leaveHistory);
   const employee = useHRStore(s => s.employee);
 
   useEffect(() => {
     getEmployee(Number(id));
   }, [id, getEmployee])
 
-  if (!employee) return (
+  useEffect(() => {
+    getLeaveHistory(Number(id))
+  }, [id, getLeaveHistory])
+
+  if (!employee || !LeaveHistory) return (
     <div className='w-full min-h-full flex justify-center items-center'>
-      No Employee found with this id
+      No Employee or Leave history found found with this id
     </div>
   )
   return (
     <div className='grid xl:grid-cols-4 px-4 '>
       {/* profile details */}
-      <div className='xl:border-r px-4 py-4 space-y-4'>
+      <div className=' px-4 py-4 space-y-4'>
         <div className='flex items-center gap-4 '>
           <Avatar size='xl'>
             <AvatarFallback className="text-4xl font-black">{employee.name[0].toUpperCase()}</AvatarFallback>
@@ -65,7 +75,14 @@ function EmployeesDetailPage() {
         </div>
       </div>
       {/* leave history table */}
-      <div className=' xl:col-span-3'></div>
+      <div className='xl:border-l xl:col-span-3'>
+        <DataTable<LeaveHistoryTableRow>
+          data={LeaveHistory}
+          columns={LeaveHistoryColumn}
+          tableTabs={LeaveHistoryTableTabs}
+          getRowId={(row) => row.requestId}
+        />
+      </div>
     </div>
   )
 }

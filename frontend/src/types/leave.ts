@@ -45,13 +45,14 @@ export interface LeaveStats {
 
 
 
-export interface LeaveHistoryType {
+export interface LeaveHistory {
     requestId: number;
-    startDate: string;
-    endDate: string;
+    leaveType:string;
+    startDate: Date;
+    endDate: Date;
     numberOfDays: number;
-    reason: string;
     status: LeaveStatus;
+    reason: string;
     appliedAt: string;
     reviewerName: string | null;
     reviewerRole: ReviewRole | null;

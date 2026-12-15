@@ -1,10 +1,12 @@
 import { api, getErrorMessage } from "@/api/axios";
-import type { LeaveHistoryType, LeaveRequest, LeaveReview, LeaveStats } from "@/types/leave";
+import type { LeaveHistoryType } from "@/schemas/leave/leave-history-schema";
+import type {  LeaveRequest, LeaveReview, LeaveStats } from "@/types/leave";
 import { create } from "zustand";
 
 
 interface LeaveStore {
     leaveHistory: LeaveHistoryType[]
+    
     leaveStats: LeaveStats | null
     getLeaveHistory: (employeeId: number) => Promise<{ error: string | null }>
     getLeaveStats: (employeeId: number) => Promise<{ error: string | null }>
@@ -17,10 +19,16 @@ export const useLeaveStore = create<LeaveStore>((set) => ({
     leaveStats: null,
     getLeaveHistory: async (employeeId) => {
         try {
+            console.log("get leave request runs");
+            
             const { data } = await api.get("/leave-request/employee", { params: { employeeId } })
+            console.log(data);
+            
             set({ leaveHistory: data })
             return { error: null }
         } catch (error) {
+            console.log(error);
+            
             return { error: getErrorMessage(error) }
         }
     },

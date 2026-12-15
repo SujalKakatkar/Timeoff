@@ -1,4 +1,4 @@
-import type { TableTabs } from "@/types/table";
+import type { TableTabs } from "@/types/staticTypes";
 import type { LeaveHistoryTableRow } from "./leave-history-table-schema";
 
 

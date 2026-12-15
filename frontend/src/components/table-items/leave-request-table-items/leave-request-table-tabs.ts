@@ -1,4 +1,4 @@
-import type { TableTabs } from "@/types/table";
+import type { TableTabs } from '@/types/staticTypes'
 import type { LeaveRequestTableRow } from './leave-request-table-schema'
 
 
