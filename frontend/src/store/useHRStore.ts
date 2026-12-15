@@ -1,16 +1,17 @@
 import { api, getErrorMessage } from "@/api/axios";
 import type { EmployeeTableRow } from "@/components/table-items/employee-table-items/employee-overview-table-schema";
+import type { HrEmployeeTableRow } from "@/components/table-items/employee-table-items/hr-employee-table-schema";
 import type { AllStatsType } from "@/types/stats";
-import type { DepartmentRequest, ChartLeaveActivityResponse, LeaveActivityPoint, LeaveType, LeaveTypeRequest, HolidayRequest, Employee } from "@/types/types";
+import type { DepartmentRequest, ChartLeaveActivityResponse, LeaveActivityPoint, LeaveType, LeaveTypeRequest, HolidayRequest } from "@/types/types";
 import { create } from "zustand";
 
 
 interface HRState {
-    employee: Employee | null,
+    employee: HrEmployeeTableRow | null,
     stats: AllStatsType | null,
     chartData: LeaveActivityPoint[],
     overviewTableData: EmployeeTableRow[],
-    employees: Employee[],
+    employees: HrEmployeeTableRow[],
     leaveTypes: LeaveType[],
     leaveRequests: [],
     onLeaveToday: number,
