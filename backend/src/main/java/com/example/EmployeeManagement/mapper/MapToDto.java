@@ -66,6 +66,7 @@ public class MapToDto {
     public static LeaveRequestResponse mapToLeaveRequestResponse(LeaveRequest leaveRequest) {
         LeaveRequestResponse leaveRequestResponse = new LeaveRequestResponse();
         leaveRequestResponse.setRequestId(leaveRequest.getRequestId());
+        leaveRequestResponse.setLeaveType(leaveRequest.getLeaveType().getName());
         leaveRequestResponse.setStartDate(leaveRequest.getStartDate());
         leaveRequestResponse.setEndDate(leaveRequest.getEndDate());
         leaveRequestResponse.setNumberOfDays(leaveRequest.getNumberOfDays());

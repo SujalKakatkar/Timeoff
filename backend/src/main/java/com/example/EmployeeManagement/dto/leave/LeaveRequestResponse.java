@@ -18,6 +18,7 @@ import java.time.LocalDate;
 public class LeaveRequestResponse {
     private Integer requestId;
 
+    private String leaveType;
 
     private LocalDate startDate;
 

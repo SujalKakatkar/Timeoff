@@ -4,6 +4,7 @@ import com.example.EmployeeManagement.dto.leave.LeaveSpan;
 import com.example.EmployeeManagement.dto.leave.LeaveStatsResponse;
 import com.example.EmployeeManagement.entity.LeaveRequest;
 import com.example.EmployeeManagement.enums.LeaveStatus;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
@@ -14,7 +15,7 @@ import java.util.Set;
 
 public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, Integer> {
 
-    //    @EntityGraph(attributePaths = {"leaveType", })
+    @EntityGraph(attributePaths = {"leaveType","reviewer"})
     List<LeaveRequest> findAllByEmployee_UserId(Integer id);
 
     Long countByEmployee_UserIdAndStatus(Integer userId, LeaveStatus leaveStatus);

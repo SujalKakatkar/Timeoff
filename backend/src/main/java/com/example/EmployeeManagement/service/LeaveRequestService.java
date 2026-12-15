@@ -107,6 +107,7 @@ public class LeaveRequestService {
     }
 
 
+    @Transactional(readOnly = true)
     public List<LeaveRequestResponse> getLeaveRequests(Integer userId) {
         //find the user with email
         User user = userRepository.findByUserIdAndEnabledTrue(userId).orElseThrow(
