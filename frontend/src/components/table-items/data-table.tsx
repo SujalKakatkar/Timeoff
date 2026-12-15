@@ -47,16 +47,18 @@ import { features } from "./table-features"
 import type { TableTabs } from "@/types/staticTypes"
 import DataTableGrid from "./data-table-grid"
 
-export function DataTable<TData extends RowData & { userId: number }>({
+export function DataTable<TData extends RowData>({
   data: initialData,
   columns,
   tableTabs,
   renderRowSheet,
+  getRowId
 }: {
   data: TData[],
   columns: ColumnDef<typeof features, TData>[],
   tableTabs: TableTabs<TData>[],
-  renderRowSheet?:(row:TData)=>React.ReactNode
+  renderRowSheet?: (row: TData) => React.ReactNode,
+  getRowId: (row: TData) => number
 }) {
   const [data, setData] = React.useState<TData[]>(initialData)
   const [activeTab, setActiveTab] = React.useState(tableTabs[0]?.value ?? "")
@@ -69,7 +71,7 @@ export function DataTable<TData extends RowData & { userId: number }>({
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [pagination, setPagination] = React.useState({
     pageIndex: 0,
-    pageSize: 10,
+    pageSize: 5,
   })
   const sortableId = React.useId()
   const sensors = useSensors(
@@ -86,9 +88,13 @@ export function DataTable<TData extends RowData & { userId: number }>({
 
 
   const dataIds = React.useMemo<UniqueIdentifier[]>(
-    () => filterData?.map(({ userId }) => userId) || [],
-    [filterData]
+    () => filterData?.map((row)=>getRowId(row)) || [],
+    [filterData,getRowId]
   )
+
+  console.log(dataIds);
+  
+  
   const table = useTable({
     features,
     data: filterData,
@@ -100,7 +106,7 @@ export function DataTable<TData extends RowData & { userId: number }>({
       columnFilters,
       pagination,
     },
-    getRowId: (row) => row.userId.toString(),
+    getRowId: (row) => String(getRowId(row)),
     enableRowSelection: true,
     onRowSelectionChange: setRowSelection,
     onSortingChange: setSorting,
@@ -212,9 +218,10 @@ export function DataTable<TData extends RowData & { userId: number }>({
             sensors={sensors}
             sortableId={sortableId}
             onDragEnd={handleDragEnd}
-            columnsLength={columns.length} 
+            columnsLength={columns.length}
             renderRowSheet={renderRowSheet}
-            />
+            getRowId={(row) => getRowId(row)}
+          />
         </TabsContent>
       ) : (
         <div
@@ -228,6 +235,7 @@ export function DataTable<TData extends RowData & { userId: number }>({
             onDragEnd={handleDragEnd}
             columnsLength={columns.length}
             renderRowSheet={renderRowSheet}
+              getRowId={(row) => getRowId(row)}
           />
         </div>
       )}

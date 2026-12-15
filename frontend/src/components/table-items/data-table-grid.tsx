@@ -1,5 +1,5 @@
 import { FlexRender, type ReactTable, type RowData } from '@tanstack/react-table'
-import  { features } from "./table-features";
+import { features } from "./table-features";
 import { closestCenter, DndContext, type DragEndEvent, type SensorDescriptor, type SensorOptions, type UniqueIdentifier } from '@dnd-kit/core';
 import { restrictToVerticalAxis } from '@dnd-kit/modifiers';
 import {
@@ -28,8 +28,8 @@ import { Sheet, SheetContent } from '../ui/sheet';
 import { useLeaveStore } from '@/store/useLeaveStore';
 import { toast } from '../ui/toast';
 
-function DataTableGrid<TData extends RowData & { userId: number }>({
-    table, dataIds, sensors, sortableId, onDragEnd, columnsLength,renderRowSheet
+function DataTableGrid<TData extends RowData>({
+    table, dataIds, sensors, sortableId, onDragEnd, columnsLength, renderRowSheet, getRowId
 }: {
     table: ReactTable<typeof features, TData>
     dataIds: UniqueIdentifier[],
@@ -37,16 +37,17 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
     sortableId: string,
     onDragEnd: (event: DragEndEvent) => void,
     columnsLength: number,
-    renderRowSheet?:(row:TData)=>React.ReactNode
+    renderRowSheet?: (row: TData) => React.ReactNode
+    getRowId: (row: TData) => number
 }) {
 
-    const [selectedRow, setSelectedRow] = React.useState<TData | null>(null)  
-    const [sheetOpen, setSheetOpen] = React.useState(false)              
+    const [selectedRow, setSelectedRow] = React.useState<TData | null>(null)
+    const [sheetOpen, setSheetOpen] = React.useState(false)
 
     const getLeaveStats = useLeaveStore((s) => s.getLeaveStats)
 
     const handleRowClick = async (row: TData) => {
-        const { error } = await getLeaveStats(row.userId)
+        const { error } = await getLeaveStats(getRowId(row))
         if (error) {
             toast.add({
                 type: "error",
@@ -90,7 +91,11 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
                                     strategy={verticalListSortingStrategy}
                                 >
                                     {table.getRowModel().rows.map((row) => (
-                                        <DraggableRow key={row.id} row={row} onRowClick={renderRowSheet ? handleRowClick : undefined} />
+                                        <DraggableRow<TData>
+                                            key={row.id}
+                                            row={row}
+                                            getRowId={(row) => getRowId(row)}
+                                            onRowClick={renderRowSheet ? handleRowClick : undefined} />
                                     ))}
                                 </SortableContext>
                             ) : (
@@ -99,7 +104,7 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
                                         colSpan={columnsLength}
                                         className="h-24 text-center"
                                     >
-                                        {}
+                                        { }
                                         No results.
                                     </TableCell>
                                 </TableRow>
@@ -109,7 +114,7 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
                 </DndContext>
             </div>
             <div className="flex items-center justify-between px-4">
-                
+
                 <div className="flex w-full items-center gap-8 lg:w-fit">
                     <div className="hidden items-center gap-2 lg:flex">
                         <Label htmlFor="rows-per-page" className="text-sm font-medium">
@@ -120,7 +125,7 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
                             onValueChange={(value) => {
                                 table.setPageSize(Number(value))
                             }}
-                            items={[10, 20, 30, 40, 50].map((pageSize) => ({
+                            items={[5,10, 20, 30, 40, 50].map((pageSize) => ({
                                 label: `${pageSize}`,
                                 value: `${pageSize}`,
                             }))}
@@ -130,7 +135,7 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
                             </SelectTrigger>
                             <SelectContent side="top">
                                 <SelectGroup>
-                                    {[10, 20, 30, 40, 50].map((pageSize) => (
+                                    {[5,10, 20, 30, 40, 50].map((pageSize) => (
                                         <SelectItem key={pageSize} value={`${pageSize}`}>
                                             {pageSize}
                                         </SelectItem>
@@ -192,7 +197,7 @@ function DataTableGrid<TData extends RowData & { userId: number }>({
             </div>
 
             {renderRowSheet && (
-                <Sheet  open={sheetOpen} onOpenChange={setSheetOpen}>
+                <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
                     <SheetContent side="right" className="inset-y-1.5! right-1.5! h-auto! rounded-lg border p-1">
                         {selectedRow && renderRowSheet(selectedRow)}
                     </SheetContent>

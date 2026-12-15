@@ -31,16 +31,17 @@ export function DragHandle({ id }: { id: number | string }) {
     )
 }
 
-export function DraggableRow<TData extends RowData & { userId: number | string }>({
+export function DraggableRow<TData extends RowData>({
     row,
     onRowClick,
+    getRowId
 }: {
     row: Row<typeof features, TData>,
-    onRowClick?: (row: TData) => void
-
+    onRowClick?: (row: TData) => Promise<void>
+    getRowId: (row: TData) => number
 }) {
     const { transform, transition, setNodeRef, isDragging } = useSortable({
-        id: row.original.userId,
+        id: getRowId(row.original),
     })
     return (
         <TableRow
