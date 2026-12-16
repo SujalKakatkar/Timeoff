@@ -34,7 +34,6 @@ export const EmployeeSidebarItems: SidebarItem[] = [
 export const HRSidebarItems: SidebarItem[] = [
     { title: "Overview", url: "/hr", icon: <LayoutDashboardIcon /> },
     { title: "Employees", url: "/hr/employees", icon: <Users /> },
-    { title: "Managers", url: "/hr/managers", icon: <UserRound /> },
     { title: "Leave Requests", url: "/hr/leave-requests", icon: <ClipboardList /> },
     { title: "Leave Types", url: "/hr/leave-types", icon: <Tag /> },
     { title: "Holidays", url: "/hr/holidays", icon: <CalendarDays /> },

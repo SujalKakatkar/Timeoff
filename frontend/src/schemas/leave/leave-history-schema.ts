@@ -1,10 +1,5 @@
 import z from 'zod'
-import { LeaveBaseSchema } from './leave-base-schema'
-
-
-const LeaveStatus = z.enum(["PENDING", "APPROVED", "REJECTED", "CANCELLED"]);
-
-const ReviewRole = z.enum(["HR", "MANAGER"])
+import { LeaveBaseSchema, LeaveStatus, ReviewRole } from './leave-base-schema'
 
 export const LeaveHistorySchema = LeaveBaseSchema.extend({
     appliedAt: z.string(),

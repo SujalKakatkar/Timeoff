@@ -1,4 +1,9 @@
-import React from 'react'
+import { DataTable } from '@/components/table-items/data-table';
+import { LeaveRequestTableColumns } from '@/components/table-items/leave-request-table-items/leave-request-table-columns';
+import type { LeaveRequestTableRow } from '@/components/table-items/leave-request-table-items/leave-request-table-schema';
+import { LeaveRequestTableTabs } from '@/components/table-items/leave-request-table-items/leave-request-table-tabs';
+import { useLeaveStore } from '@/store/useLeaveStore'
+import { useEffect } from 'react';
 
 
 /*
@@ -10,8 +15,26 @@ action button to approve it should open a dialog box with text file to write rea
 */
 
 function LeaveRequestsPage() {
+  const leaveRequests = useLeaveStore(s => s.leaveRequests);
+  const getLeaveRequests = useLeaveStore(s => s.getLeaveRequests);
+
+
+  useEffect(() => {
+    getLeaveRequests()
+  }, [getLeaveRequests])
+
+
   return (
-    <div>LeaveRequestsPage</div>
+    <>
+      {leaveRequests.length > 0 &&
+
+        <DataTable<LeaveRequestTableRow>
+          data={leaveRequests}
+          columns={LeaveRequestTableColumns}
+          tableTabs={LeaveRequestTableTabs}
+          getRowId={(row) => row.requestId}
+        />}
+    </>
   )
 }
 

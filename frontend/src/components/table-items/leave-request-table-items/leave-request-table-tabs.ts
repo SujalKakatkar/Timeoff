@@ -18,5 +18,9 @@ export const LeaveRequestTableTabs: TableTabs<LeaveRequestTableRow>[] = [
         label: "Rejected",
         filter: (row: LeaveRequestTableRow) => row.status === "REJECTED"
     },
-
+    {
+        value: "cancelled",
+        label: "Cancelled",
+        filter: (row: LeaveRequestTableRow) => row.status === "CANCELLED"
+    },
 ]

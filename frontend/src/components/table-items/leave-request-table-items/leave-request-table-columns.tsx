@@ -12,10 +12,16 @@ export const columnHelper = createColumnHelper<
 >()
 
 export const LeaveRequestTableColumns = columnHelper.columns([
-    columnHelper.display({
-        id: "drag",
-        header: () => null,
-        cell: ({ row }) => <DragHandle id={row.original.id} />,
+   
+    columnHelper.accessor("requestId", {
+        header: "Request ID",
+        cell: ({ row }) => (
+            <div className="w-20">
+                <h1 className="px-2">
+                    {row.original.requestId}
+                </h1>
+            </div>
+        ),
     }),
 
     columnHelper.accessor("employeeName", {
@@ -52,18 +58,11 @@ export const LeaveRequestTableColumns = columnHelper.columns([
         ),
     }),
 
-    columnHelper.accessor("noOfDays", {
+    columnHelper.accessor("numberOfDays", {
         header: "Used Days",
         cell: ({ row }) => (
 
-            <p>{row.original.noOfDays.toString()}</p>
-        ),
-    }),
-    columnHelper.accessor("reason", {
-        header: "Remaining Days",
-        cell: ({ row }) => (
-
-            <p>{row.original.reason.toString()}</p>
+            <p>{row.original.numberOfDays.toString()}</p>
         ),
     }),
 
