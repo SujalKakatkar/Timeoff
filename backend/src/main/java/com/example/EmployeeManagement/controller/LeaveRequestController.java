@@ -1,10 +1,7 @@
 package com.example.EmployeeManagement.controller;
 
 
-import com.example.EmployeeManagement.dto.leave.LeaveRequestCreateRequest;
-import com.example.EmployeeManagement.dto.leave.LeaveRequestResponse;
-import com.example.EmployeeManagement.dto.leave.LeaveStatsResponse;
-import com.example.EmployeeManagement.dto.leave.LeaveReviewRequest;
+import com.example.EmployeeManagement.dto.leave.*;
 import com.example.EmployeeManagement.service.EmployeeService;
 import com.example.EmployeeManagement.service.LeaveRequestService;
 import com.example.EmployeeManagement.utils.Utilities;
@@ -34,15 +31,36 @@ public class LeaveRequestController {
     }
 
 
+    @GetMapping
+    public ResponseEntity<List<LeaveRequestResponse>> getLeaveRequests(@AuthenticationPrincipal Integer userId, Authentication authentication){
+        boolean isHr = Utilities.isHr(authentication);
+        boolean isManager = Utilities.isManager(authentication);
+
+        if(isHr){
+            return ResponseEntity.status(HttpStatus.OK).body(
+                    leaveRequestService.getLeaveRequests()
+            );
+        }
+
+        if(isManager){
+            return ResponseEntity.status(HttpStatus.OK).body(
+                    leaveRequestService.getLeaveRequests(userId)
+            );
+        }
+
+        return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
+    }
+
+
     @GetMapping("/employee")
-    public ResponseEntity<List<LeaveRequestResponse>> get(@AuthenticationPrincipal Integer userId, @RequestParam(required = false) Integer employeeId, Authentication authentication) {
+    public ResponseEntity<List<LeaveHistoryResponse>> get(@AuthenticationPrincipal Integer userId, @RequestParam(required = false) Integer employeeId, Authentication authentication) {
 
         boolean isHr = Utilities.isHr(authentication);
         boolean isManager = Utilities.isManager(authentication);
 
         if (isHr && employeeId != null) {
             return ResponseEntity.status(HttpStatus.OK).body(
-                    leaveRequestService.getLeaveRequests(employeeId)
+                    leaveRequestService.getLeaveHistory(employeeId)
             );
         }
 
@@ -54,12 +72,12 @@ public class LeaveRequestController {
                 return ResponseEntity.status(HttpStatus.FORBIDDEN).build();
             }
             return ResponseEntity.status(HttpStatus.OK).body(
-                    leaveRequestService.getLeaveRequests(employeeId)
+                    leaveRequestService.getLeaveHistory(employeeId)
             );
         }
 
         return ResponseEntity.status(HttpStatus.OK).body(
-                leaveRequestService.getLeaveRequests(userId)
+                leaveRequestService.getLeaveHistory(userId)
         );
     }
 

@@ -101,6 +101,7 @@ public class SecurityConfig {
 
                                 //leave Request
                                 .requestMatchers(HttpMethod.POST, "/api/leave-request").hasAnyRole("MANAGER", "EMPLOYEE")
+                                .requestMatchers(HttpMethod.GET, "/api/leave-request").hasAnyRole("MANAGER", "HR")
                                 .requestMatchers(HttpMethod.GET, "/api/leave-request/all").hasAnyRole("MANAGER", "HR")
                                 .requestMatchers(HttpMethod.PATCH, "/api/leave-request/review").hasAnyRole("MANAGER", "HR")
                                 .requestMatchers(HttpMethod.GET, "/api/leave-request/employee").authenticated()

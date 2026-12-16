@@ -18,6 +18,12 @@ public interface LeaveRequestRepository extends JpaRepository<LeaveRequest, Inte
     @EntityGraph(attributePaths = {"leaveType","reviewer"})
     List<LeaveRequest> findAllByEmployee_UserId(Integer id);
 
+    @EntityGraph(attributePaths = {"employee","reviewer","leaveType"})
+    List<LeaveRequest> findAll();
+
+    @EntityGraph(attributePaths = {"employee","reviewer","leaveType"})
+    List<LeaveRequest> findAllByEmployeesManagerId(Integer id);
+
     Long countByEmployee_UserIdAndStatus(Integer userId, LeaveStatus leaveStatus);
 
     Long countByStatusAndEmployee_EnabledTrue(LeaveStatus status);

@@ -1,9 +1,6 @@
 package com.example.EmployeeManagement.service;
 
-import com.example.EmployeeManagement.dto.leave.LeaveRequestCreateRequest;
-import com.example.EmployeeManagement.dto.leave.LeaveRequestResponse;
-import com.example.EmployeeManagement.dto.leave.LeaveStatsResponse;
-import com.example.EmployeeManagement.dto.leave.LeaveReviewRequest;
+import com.example.EmployeeManagement.dto.leave.*;
 import com.example.EmployeeManagement.entity.*;
 import com.example.EmployeeManagement.enums.LeaveStatus;
 import com.example.EmployeeManagement.enums.ReviewerRole;
@@ -108,7 +105,7 @@ public class LeaveRequestService {
 
 
     @Transactional(readOnly = true)
-    public List<LeaveRequestResponse> getLeaveRequests(Integer userId) {
+    public List<LeaveHistoryResponse> getLeaveHistory(Integer userId) {
         //find the user with email
         User user = userRepository.findByUserIdAndEnabledTrue(userId).orElseThrow(
                 () -> new ResourceNotFoundException("user not found")
@@ -119,7 +116,21 @@ public class LeaveRequestService {
 
 
         //return
-        return leaveRequestList.stream().map(MapToDto::mapToLeaveRequestResponse).toList();
+        return leaveRequestList.stream().map(MapToDto::mapToLeaveHistoryResponse).toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<LeaveRequestResponse> getLeaveRequests(Integer userId){
+        if(userId == null) {
+            List<LeaveRequest> leaveRequests = leaveRequestRepository.findAll();
+            return leaveRequests.stream().map(MapToDto::mapToLeaveRequestResponse).toList();
+        }
+
+        return leaveRequestRepository.findAllByEmployeesManagerId(userId).stream().map(MapToDto::mapToLeaveRequestResponse).toList();
+    }
+
+    public List<LeaveRequestResponse> getLeaveRequests(){
+        return getLeaveRequests(null);
     }
 
 

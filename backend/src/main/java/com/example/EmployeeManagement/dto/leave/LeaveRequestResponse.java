@@ -15,27 +15,12 @@ import java.time.LocalDate;
 @NoArgsConstructor
 @Getter
 @Setter
-public class LeaveRequestResponse {
-    private Integer requestId;
+public class LeaveRequestResponse extends LeaveBaseResponse {
 
-    private String leaveType;
+    private String employeeName;
 
-    private LocalDate startDate;
-
-    private LocalDate endDate;
-
-    private Double numberOfDays;
-
-    private String reason;
-
-    @Enumerated(EnumType.STRING)
-    private LeaveStatus status;
-
-    private LocalDate appliedAt;
-
-    private String reviewerName;
-    private ReviewerRole reviewerRole;
-    private String reviewComment;
-    private LocalDate reviewedAt;
-
+    public LeaveRequestResponse(Integer requestId, String leaveType, LocalDate startDate, LocalDate endDate, Double numberOfDays, String reason, LeaveStatus status, LocalDate appliedAt, String reviewerName, ReviewerRole reviewerRole, String reviewComment, LocalDate reviewedAt, String employeeName) {
+        super(requestId, leaveType, startDate, endDate, numberOfDays, reason, status, appliedAt, reviewerName, reviewerRole, reviewComment, reviewedAt);
+        this.employeeName = employeeName;
+    }
 }

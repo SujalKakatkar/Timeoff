@@ -7,6 +7,7 @@ import com.example.EmployeeManagement.dto.employee.EmployeeOverviewResponse;
 import com.example.EmployeeManagement.dto.employee.ManagerOverviewResponse;
 import com.example.EmployeeManagement.dto.employee.ManagerTeamDetailedResponse;
 import com.example.EmployeeManagement.dto.leave.LeaveBalanceResponse;
+import com.example.EmployeeManagement.dto.leave.LeaveHistoryResponse;
 import com.example.EmployeeManagement.dto.leave.LeaveRequestResponse;
 import com.example.EmployeeManagement.dto.leave.LeaveTypeResponse;
 import com.example.EmployeeManagement.dto.user.AuthTokens;
@@ -66,6 +67,7 @@ public class MapToDto {
     public static LeaveRequestResponse mapToLeaveRequestResponse(LeaveRequest leaveRequest) {
         LeaveRequestResponse leaveRequestResponse = new LeaveRequestResponse();
         leaveRequestResponse.setRequestId(leaveRequest.getRequestId());
+        leaveRequestResponse.setEmployeeName(leaveRequest.getEmployee().getName());
         leaveRequestResponse.setLeaveType(leaveRequest.getLeaveType().getName());
         leaveRequestResponse.setStartDate(leaveRequest.getStartDate());
         leaveRequestResponse.setEndDate(leaveRequest.getEndDate());
@@ -81,6 +83,27 @@ public class MapToDto {
             leaveRequestResponse.setReviewedAt(leaveRequest.getReviewedAt().toLocalDate());
         }
         return leaveRequestResponse;
+    }
+
+    public static LeaveHistoryResponse mapToLeaveHistoryResponse(LeaveRequest leaveRequest){
+        LeaveHistoryResponse leaveHistoryResponse = new LeaveHistoryResponse();
+        leaveHistoryResponse.setRequestId(leaveRequest.getRequestId());
+        leaveHistoryResponse.setLeaveType(leaveRequest.getLeaveType().getName());
+        leaveHistoryResponse.setStartDate(leaveRequest.getStartDate());
+        leaveHistoryResponse.setEndDate(leaveRequest.getEndDate());
+        leaveHistoryResponse.setNumberOfDays(leaveRequest.getNumberOfDays());
+        leaveHistoryResponse.setAppliedAt(leaveRequest.getAppliedAt().toLocalDate());
+        leaveHistoryResponse.setReason(leaveRequest.getReason());
+        leaveHistoryResponse.setStatus(leaveRequest.getStatus());
+
+        if (leaveRequest.getReviewer() != null) {
+            leaveHistoryResponse.setReviewerName(leaveRequest.getReviewer().getName());
+            leaveHistoryResponse.setReviewerRole(leaveRequest.getReviewerRole());
+            leaveHistoryResponse.setReviewComment(leaveRequest.getReviewComment());
+            leaveHistoryResponse.setReviewedAt(leaveRequest.getReviewedAt().toLocalDate());
+        }
+
+        return leaveHistoryResponse;
     }
 
     public static HolidayResponse mapToHolidayResponse(Holiday holiday) {
