@@ -1,5 +1,5 @@
 import { Badge } from '../ui/badge'
-import { SheetDescription, SheetHeader, SheetTitle } from '../ui/sheet'
+import { DrawerHeader, DrawerDescription, DrawerTitle } from '../ui/drawer'
 import type { HrEmployeeTableRow } from '../table-items/employee-table-items/hr-employee-table-schema'
 import { useEffect } from 'react'
 import { useLeaveStore } from '@/store/useLeaveStore'
@@ -25,10 +25,10 @@ export default function HrEmployeeSheet({ emp }: { emp: HrEmployeeTableRow }) {
 
     return (
         <>
-            <SheetHeader className='mt-6'>
-                <SheetDescription>Employee ID: {emp.userId}</SheetDescription>
-                <SheetTitle className="text-lg font-semibold">{emp?.name}</SheetTitle>
-            </SheetHeader>
+            <DrawerHeader className='mt-6'>
+                <DrawerDescription>Employee ID: {emp.userId}</DrawerDescription>
+                <DrawerTitle className="text-lg pb-2 font-semibold">{emp?.name}</DrawerTitle>
+            </DrawerHeader>
 
             <Separator className='mb-6' />
 

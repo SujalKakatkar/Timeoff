@@ -4,6 +4,11 @@ import type { LeaveRequestTableRow } from './leave-request-table-schema'
 
 export const LeaveRequestTableTabs: TableTabs<LeaveRequestTableRow>[] = [
     {
+        value: "all",
+        label: "All",
+        filter: () => true
+    },
+    {
         value: "pending",
         label: "Pending",
         filter: (row: LeaveRequestTableRow) => row.status === "PENDING"

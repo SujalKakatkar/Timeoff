@@ -1,7 +1,7 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import type z from "zod";
 import type { features } from "../table-features";
-import { DragHandle } from "../table-draggable";
+
 import { CircleCheckIcon, LoaderIcon } from "lucide-react";
 import { Badge } from "@/components/ui/badge"
 import type { HrEmployeeTableSchema } from "./hr-employee-table-schema";
@@ -14,11 +14,7 @@ export const columnHelper = createColumnHelper<
 >()
 
 export const HrEmployeeColumns = columnHelper.columns([
-    columnHelper.display({
-        id: "drag",
-        header: () => null,
-        cell: ({ row }) => <DragHandle id={row.original.userId} />,
-    }),
+    
 
     columnHelper.accessor("userId", {
         header: "Employee Id",

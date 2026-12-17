@@ -26,8 +26,6 @@ export const useLeaveStore = create<LeaveStore>((set) => ({
             console.log("get leave request runs");
 
             const { data } = await api.get("/leave-request")
-            console.log(data);
-
             set({ leaveRequests: data })
             return { error: null }
         } catch (error) {

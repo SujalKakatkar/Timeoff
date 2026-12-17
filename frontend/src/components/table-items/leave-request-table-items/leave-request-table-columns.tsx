@@ -1,10 +1,10 @@
 import { createColumnHelper } from "@tanstack/react-table";
 import type z from "zod";
 import type { features } from "../table-features";
-import { DragHandle } from "../table-draggable";
 import type { LeaveRequestTableSchema } from "./leave-request-table-schema";
 import { Badge } from "@/components/ui/badge";
-import { CircleCheckIcon, CircleX, LoaderIcon } from "lucide-react";
+import { CheckIcon, CircleCheckIcon, CircleX, LoaderIcon, XIcon } from "lucide-react";
+import { Button } from "@/components/ui/button";
 
 export const columnHelper = createColumnHelper<
     typeof features,
@@ -12,22 +12,13 @@ export const columnHelper = createColumnHelper<
 >()
 
 export const LeaveRequestTableColumns = columnHelper.columns([
-   
-    columnHelper.accessor("requestId", {
-        header: "Request ID",
-        cell: ({ row }) => (
-            <div className="w-20">
-                <h1 className="px-2">
-                    {row.original.requestId}
-                </h1>
-            </div>
-        ),
-    }),
+
+
 
     columnHelper.accessor("employeeName", {
         header: "Name",
         cell: ({ row }) => (
-            <div className="w-32">
+            <div className="w-40">
                 <h1 >
                     {row.original.employeeName}
                 </h1>
@@ -85,9 +76,60 @@ export const LeaveRequestTableColumns = columnHelper.columns([
                 {row.original.status}
             </Badge>
         ),
+
+
     }),
 
     //todo: anther review with select input for approve or reject
 
+    columnHelper.accessor("reason", {
+        header: "Leave Reason",
+        cell: ({ row }) => {
+            const reason = row.original.reason;
+
+            if(!reason) {
+                return <span className="text-muted-foreground">—</span> 
+            }
+
+            return (
+                <p className="max-w-55 truncate" title={reason}>
+                    {reason}
+                </p>
+            )
+        }
+    }),
+
+    columnHelper.display({
+        id: "action",
+        header: "Action",
+        cell: ({ row }) => {
+            if (row.original.status !== "PENDING") {
+                return <span className="text-muted-foreground">—</span>
+            }
+            return (
+                <div
+                    className="flex items-center gap-1"
+                    onClick={(e) => e.stopPropagation()}
+                >
+                    <Button
+                        variant="ghost"
+                        title="Approve"
+                        className=" border border-green-600 text-green-600 hover:bg-green-500/10 hover:text-green-700 dark:text-green-500"
+                    >
+                        <CheckIcon className="size-4" />
+                        <span className="">Approve</span>
+                    </Button>
+                    <Button
+                        variant="ghost"
+                        title="Reject"
+                        className="border border-destructive text-destructive hover:bg-destructive/10 hover:text-destructive"
+                    >
+                        <XIcon className="size-4" />
+                        <span className="">Reject</span>
+                    </Button>
+                </div>
+            )
+        }
+    })
 
 ]) 

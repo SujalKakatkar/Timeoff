@@ -52,12 +52,14 @@ export function DataTable<TData extends RowData>({
   columns,
   tableTabs,
   renderRowSheet,
+  onRowClick,
   getRowId
 }: {
   data: TData[],
   columns: ColumnDef<typeof features, TData>[],
   tableTabs: TableTabs<TData>[],
   renderRowSheet?: (row: TData) => React.ReactNode,
+  onRowClick?: (row: TData) => Promise<void>
   getRowId: (row: TData) => number
 }) {
   const [data, setData] = React.useState<TData[]>(initialData)
@@ -71,7 +73,7 @@ export function DataTable<TData extends RowData>({
   const [sorting, setSorting] = React.useState<SortingState>([])
   const [pagination, setPagination] = React.useState({
     pageIndex: 0,
-    pageSize: 5,
+    pageSize: 10,
   })
   const sortableId = React.useId()
   const sensors = useSensors(
@@ -88,13 +90,12 @@ export function DataTable<TData extends RowData>({
 
 
   const dataIds = React.useMemo<UniqueIdentifier[]>(
-    () => filterData?.map((row)=>getRowId(row)) || [],
-    [filterData,getRowId]
+    () => filterData?.map((row) => getRowId(row)) || [],
+    [filterData, getRowId]
   )
 
-  console.log(dataIds);
-  
-  
+
+
   const table = useTable({
     features,
     data: filterData,
@@ -220,7 +221,7 @@ export function DataTable<TData extends RowData>({
             onDragEnd={handleDragEnd}
             columnsLength={columns.length}
             renderRowSheet={renderRowSheet}
-            getRowId={(row) => getRowId(row)}
+            onRowClick={onRowClick}
           />
         </TabsContent>
       ) : (
@@ -235,7 +236,7 @@ export function DataTable<TData extends RowData>({
             onDragEnd={handleDragEnd}
             columnsLength={columns.length}
             renderRowSheet={renderRowSheet}
-              getRowId={(row) => getRowId(row)}
+            onRowClick={onRowClick}
           />
         </div>
       )}

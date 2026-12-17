@@ -41,8 +41,6 @@ export const useHRStore = create<HRState>((set) => ({
     getEmployeeList: async () => {
         try {
             const { data } = await api.get("/employee/all")
-            console.log(data);
-
             set({ employees: data })
 
             return { error: null }

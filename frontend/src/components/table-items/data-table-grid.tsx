@@ -19,17 +19,17 @@ import {
     SelectValue,
 } from "@/components/ui/select"
 import { SortableContext, verticalListSortingStrategy } from '@dnd-kit/sortable';
-import { DraggableRow } from './table-draggable';
 import { Label } from '@/components/ui/label';
 import { Button } from '@/components/ui/button';
 import { ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon } from 'lucide-react';
 import React from 'react';
-import { Sheet, SheetContent } from '../ui/sheet';
-import { useLeaveStore } from '@/store/useLeaveStore';
-import { toast } from '../ui/toast';
+import DataTableRow from './data-table-row';
+import { Drawer, DrawerContent } from '../ui/drawer';
+import { useIsMobile } from '@/hooks/use-mobile';
+
 
 function DataTableGrid<TData extends RowData>({
-    table, dataIds, sensors, sortableId, onDragEnd, columnsLength, renderRowSheet, getRowId
+    table, dataIds, sensors, sortableId, onDragEnd, columnsLength, renderRowSheet, onRowClick
 }: {
     table: ReactTable<typeof features, TData>
     dataIds: UniqueIdentifier[],
@@ -37,26 +37,21 @@ function DataTableGrid<TData extends RowData>({
     sortableId: string,
     onDragEnd: (event: DragEndEvent) => void,
     columnsLength: number,
+    onRowClick?: (row: TData) => Promise<void>
     renderRowSheet?: (row: TData) => React.ReactNode
-    getRowId: (row: TData) => number
 }) {
 
     const [selectedRow, setSelectedRow] = React.useState<TData | null>(null)
     const [sheetOpen, setSheetOpen] = React.useState(false)
 
-    const getLeaveStats = useLeaveStore((s) => s.getLeaveStats)
-
     const handleRowClick = async (row: TData) => {
-        const { error } = await getLeaveStats(getRowId(row))
-        if (error) {
-            toast.add({
-                type: "error",
-                description: error
-            })
-        }
+        await onRowClick?.(row)
+        if (!renderRowSheet) return;
         setSelectedRow(row)
         setSheetOpen(true)
     }
+
+    const isMobile = useIsMobile()
 
     return (
         <>
@@ -91,10 +86,9 @@ function DataTableGrid<TData extends RowData>({
                                     strategy={verticalListSortingStrategy}
                                 >
                                     {table.getRowModel().rows.map((row) => (
-                                        <DraggableRow<TData>
+                                        <DataTableRow<TData>
                                             key={row.id}
                                             row={row}
-                                            getRowId={(row) => getRowId(row)}
                                             onRowClick={renderRowSheet ? handleRowClick : undefined} />
                                     ))}
                                 </SortableContext>
@@ -125,7 +119,7 @@ function DataTableGrid<TData extends RowData>({
                             onValueChange={(value) => {
                                 table.setPageSize(Number(value))
                             }}
-                            items={[5,10, 20, 30, 40, 50].map((pageSize) => ({
+                            items={[ 10, 20, 30, 40, 50].map((pageSize) => ({
                                 label: `${pageSize}`,
                                 value: `${pageSize}`,
                             }))}
@@ -135,7 +129,7 @@ function DataTableGrid<TData extends RowData>({
                             </SelectTrigger>
                             <SelectContent side="top">
                                 <SelectGroup>
-                                    {[5,10, 20, 30, 40, 50].map((pageSize) => (
+                                    {[10, 20, 30, 40, 50].map((pageSize) => (
                                         <SelectItem key={pageSize} value={`${pageSize}`}>
                                             {pageSize}
                                         </SelectItem>
@@ -197,11 +191,11 @@ function DataTableGrid<TData extends RowData>({
             </div>
 
             {renderRowSheet && (
-                <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-                    <SheetContent side="right" className="inset-y-1.5! right-1.5! h-auto! rounded-lg border p-1">
+                <Drawer open={sheetOpen} onOpenChange={setSheetOpen} swipeDirection={isMobile ? "down" : "right"}>
+                    <DrawerContent className="xl:inset-y-1.5! xl:right-1.5! h-auto! xl:rounded-lg border p-1">
                         {selectedRow && renderRowSheet(selectedRow)}
-                    </SheetContent>
-                </Sheet>
+                    </DrawerContent>
+                </Drawer>
             )}
         </>
     )
